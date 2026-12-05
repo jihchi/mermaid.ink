@@ -1,4 +1,4 @@
-FROM ghcr.io/puppeteer/puppeteer:25.19.0
+FROM ghcr.io/puppeteer/puppeteer:26.0.0
 LABEL maintainer="Jihchi Lee <achi@987.tw>"
 
 # Install system dependencies
