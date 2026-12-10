@@ -44,19 +44,17 @@ async function render(definition, config, bgColor, size) {
     mermaid.initialize({
       ...config,
       startOnLoad: false,
-      // `loose` is to enable "interaction" feature, for more details,
-      // see https://mermaid.js.org/syntax/classDiagram.html#interaction
-      securityLevel: 'loose',
+      securityLevel: 'strict',
+      secure: [
+        ...mermaid.mermaidAPI.defaultConfig.secure,
+        'dompurifyConfig',
+        'themeCSS',
+      ],
     });
 
     const { container } = window;
-    const { svg: svgHtml, bindFunctions } = await mermaid.render(
-      'mermaid-svg',
-      definition
-    );
-
+    const { svg: svgHtml } = await mermaid.render('mermaid-svg', definition);
     container.innerHTML = svgHtml;
-    bindFunctions?.(container);
 
     const svgElement = container.querySelector('svg');
 

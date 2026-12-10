@@ -27,7 +27,7 @@ const debug = createDebug('app:renderImgOrSvg');
  */
 function renderCode(ctx, render, cacheKey, encodedCode) {
   return async ({ signal }) => {
-    let page;
+    let browserContext;
 
     try {
       validateQuery(ctx.query, ctx.state);
@@ -36,8 +36,9 @@ function renderCode(ctx, render, cacheKey, encodedCode) {
     }
 
     try {
-      page = await openMermaidPage(ctx);
-      debug('loaded local mermaid page');
+      browserContext = await ctx.browser.createBrowserContext();
+      const page = await openMermaidPage(browserContext);
+      debug('loaded isolated mermaid page');
       const bgColor = extractBgColor(ctx.query);
       debug('set background color to %s', bgColor);
       const size = extractDimension(ctx.query, ctx.state);
@@ -66,8 +67,8 @@ function renderCode(ctx, render, cacheKey, encodedCode) {
       await render(ctx, cacheKey, page, size);
       debug('body is ready to respond');
     } finally {
-      if (page) {
-        await page.close();
+      if (browserContext) {
+        await browserContext.close();
       }
     }
   };
