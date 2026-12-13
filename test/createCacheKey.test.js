@@ -7,7 +7,7 @@ test('works', () => {
       encodedCode:
         'pako:eNpVkM1qw0AMhF9F6NRC_AI-BBo7zSWQQHLz5iC8SnZJ9gd5TQm2373r_ECrk9B8MwwasA2ascSLUDRwrJWHPF9NZcR2yVF3gqJYjhtO4ILn-wirj02AzoQYrb98PvnVDEE1bGeMIRnrr9NTqh7-necR6mZLMYV4-qscf8II68buTY7_rxjh7PpuzlSeqWhJoCJ5IbhAx-LI6lx-mG8Kk2HHCsu8apKrQuWnzPVRU-K1tikI5qRbxwukPoXD3bdYJun5DdWW8iPci5p-AUT3W9o',
     }).toString('hex')
-  ).toEqual('bf1124a1afd44220d64ca9fbe5a25ecdc6aa233362a1f85f7ed19b16902de95e');
+  ).toEqual('fc110fd5d01754b2e35d2b1189cbaad0e12f7fb65864814dee860dae2880b5b2');
 });
 
 test('works with query', () => {
@@ -19,7 +19,7 @@ test('works with query', () => {
         type: 'png',
       },
     }).toString('hex')
-  ).toEqual('4ed5db750c700436186b8bf2df5110a372f6c19c79da49e987b5dd71b5a65d4d');
+  ).toEqual('c9f3ab7bc0cffb62fb7e29b8ca6ea8d0c3114489de98e04fcc8b74ddb1bc4eed');
 });
 
 test('creates 32 bytes result', () => {

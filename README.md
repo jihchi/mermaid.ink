@@ -70,6 +70,14 @@ docker run --security-opt seccomp=unconfined ghcr.io/jihchi/mermaid.ink
 | `PGUSERNAME`           | `<unset>`     | PostgreSQL username. For example: `'postgres'`.                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `PGPASSWORD`           | `<unset>`     | PostgreSQL password                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
+## Renderer limits
+
+The service uses Mermaid's strict mode and does not run diagram callbacks.
+Serialized Mermaid settings accept named `theme`, `layout`, and `look` values only.
+Rendering uses bundled assets; remote resources in diagrams are not loaded by
+Chromium. Deploy the renderer with Chromium's sandbox enabled and without
+sensitive filesystem mounts.
+
 ## Troubleshooting
 
 ### I'm getting back `HTTP 431 Request Header Fields Too Large` error

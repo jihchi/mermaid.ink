@@ -46,7 +46,13 @@ app.use(
 
 app.use(route.get('/', home));
 app.use(route.get('/img/:encodedCode', readCacheFromDb(img, 'img')));
-app.use(route.get('/svg/:encodedCode', readCacheFromDb(svg, 'svg')));
+const cachedSvg = readCacheFromDb(svg, 'svg');
+app.use(
+  route.get('/svg/:encodedCode', (ctx, encodedCode, next) => {
+    ctx.set('Content-Security-Policy', "script-src 'none'; object-src 'none'");
+    return cachedSvg(ctx, encodedCode, next);
+  })
+);
 app.use(route.get('/pdf/:encodedCode', readCacheFromDb(pdf, 'pdf')));
 
 /**
@@ -81,6 +87,8 @@ async function setup() {
   app.context.sql = await connect();
 
   debug('launch headless browser instance');
+  const sandboxUnavailableInCI =
+    process.env.CI && process.env.VITEST === 'true';
 
   app.context.browser = await puppeteer.launch({
     protocolTimeout: process.env.PROTOCOL_TIMEOUT,
@@ -128,11 +136,9 @@ async function setup() {
       '--no-pings',
       '--noerrdialogs',
       '--prerender-from-omnibox=disabled',
-      // less-secure workaround to enable `import .. from '../node_modules/..'` in `src/static/mermaid.html`
-      '--allow-file-access-from-files',
-      process.env.CI ? '--no-sandbox' : undefined,
-      process.env.CI ? '--no-zygote' : undefined,
-      process.env.CI ? '--disable-setuid-sandbox' : undefined,
+      sandboxUnavailableInCI ? '--no-sandbox' : undefined,
+      sandboxUnavailableInCI ? '--no-zygote' : undefined,
+      sandboxUnavailableInCI ? '--disable-setuid-sandbox' : undefined,
     ].filter(Boolean),
   });
 
