@@ -15,7 +15,7 @@ env PGIDLE_TIMEOUT=1 pnpm migrate  # DB migrations
 
 Node.js service rendering Mermaid diagrams to images/SVG/PDF via Puppeteer headless Chrome. Optional PostgreSQL caching.
 
-**Stack:** Node 22 (ESM), Koa, Puppeteer, Vitest, PostgreSQL (optional), Docker
+**Stack:** Node 24 (ESM), Koa, Puppeteer, Vitest, PostgreSQL (optional), Docker
 
 ## Structure
 
@@ -86,11 +86,11 @@ Vitest. `global-setup.js` disables DEBUG/DB. `kitchensink.test.js` = integration
 
 ## Deployment
 
-**Docker:** `ghcr.io/puppeteer/puppeteer:24.34.0`, port 3000, user `pptruser`, multi-language fonts
+**Docker:** `ghcr.io/puppeteer/puppeteer:26.1.0`, port 3000, user `pptruser`, multi-language fonts
 
 **Migrations:** `env PGIDLE_TIMEOUT=1 pnpm migrate` in `db/migrations/`
 
-**CI:** GitHub Actions Node 22.x, `browser-actions/setup-chrome`, tests required before Docker push to `ghcr.io/jihchi/mermaid.ink` (tags only)
+**CI:** GitHub Actions Node 22.x, 24.x, and 26.x, `browser-actions/setup-chrome`, tests required before Docker push to `ghcr.io/jihchi/mermaid.ink` (tags only)
 
 ## Adding Features
 

@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22.x]
+        node-version: [22.x, 24.x, '^26.15.1']
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

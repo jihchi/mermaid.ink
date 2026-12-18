@@ -59,7 +59,7 @@
   },
   "packageManager": "pnpm@10.25.0",
   "engines": {
-    "node": ">= 22",
+    "node": ">=22 <26 || >=26.15.1",
     "pnpm": ">= 10"
   },
   "pnpm": {
