@@ -46,7 +46,7 @@
     "pako": "^3.0.3",
     "postgres": "^4.3.0",
     "postgres-shift": "^1.0.1",
-    "puppeteer": "^25.0.2"
+    "puppeteer": "^26.2.0"
   },
   "devDependencies": {
     "pdf-lib": "^1.17.1",
